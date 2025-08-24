@@ -1,0 +1,24 @@
+
+<div class="card">
+    <div class="card-header font-weight-bold">
+        User-Details
+    </div>
+    <div class="card-body">
+        <p class="m-0">
+          The user with username <strong>{{userObj.username}}</strong> and userId <strong>{{userObj.userid}}</strong>
+        </p>
+
+       
+    </div>
+    <div class="card-footer">
+         <div class="d-flex justify-content-between">
+            <button 
+            routerLink="edit"
+            [queryParamsHandling]="'preserve'"
+            mat-raised-button color="primary">Edit</button>
+        <button 
+        (click)="onRemove()"
+        mat-raised-button color="accent">Remove</button>
+        </div>
+    </div>
+</div>

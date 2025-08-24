@@ -1,0 +1,28 @@
+<div class="row">
+    <div class="col-12 text-right mt-3">
+        <button
+        routerLink="addUser"
+        type="button" mat-raised-button color="primary">Add User</button>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-5 mt-3">
+        <ul class="list-group" *ngIf="userArr && userArr.length>0 ;else noUser">
+            <li 
+            [routerLink]="[user.userid]"
+            [queryParams]="{userRole:user.userrole}"
+            class="list-group-item" *ngFor="let user of userArr">
+               <strong>{{user.username}}</strong>
+            </li>
+        </ul>
+        <ng-template #noUser>
+            <p class="alert alert-info">
+                No user Found
+            </p>
+        </ng-template>
+    </div>
+    <div class="col-md-5">
+        <router-outlet></router-outlet>
+    </div>
+</div>
